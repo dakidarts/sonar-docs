@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation · Sonar Documentation</title>
+  <meta name="description" content="Install, configure, deploy and customise Sonar: Django setup, Content Studio, Space console, payments, email, media, licensing, i18n and testing.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <script>(function(){try{var t=localStorage.getItem('sonar-docs-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="container docs-header-inner">
+    <a class="docs-brand" href="index.html"><img src="assets/img/logo-mark.svg" alt=""><span>Sonar <small>Docs</small></span></a>
+    <nav class="docs-nav" id="docs-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="docs.html" class="is-active">Documentation</a>
+      <a href="https://demo-sonar.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+      <a href="https://dakidarts.com" target="_blank" rel="noopener">Get Sonar</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color mode"><i class="bi bi-moon-stars"></i></button>
+      <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="docs-nav" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="section-sm"><div class="container">
+  <span class="badge-pill"><i class="bi bi-book"></i> Documentation</span>
+  <h1 class="mt-3">Build, run and customise Sonar.</h1>
+  <p class="muted" style="max-width:70ch;font-size:1.05rem">A practical guide for buyers, developers and site owners. Search the guide, or browse the sections on the left.</p>
+  <div class="doc-meta"><span class="chip"><i class="bi bi-code"></i> Django 5.2</span><span class="chip"><i class="bi bi-version"></i> Sonar 1.0.0</span><span class="chip"><i class="bi bi-camera"></i> Screenshots 19 Dec 2026</span><a class="chip" href="features.html"><i class="bi bi-images"></i> Screenshot gallery</a></div>
+</div></section>
+<section class="section" style="padding-top:10px"><div class="container docs-shell">
+  <aside class="docs-sidebar" aria-label="Documentation contents">
+    <div class="docs-search"><i class="bi bi-search"></i><label class="visually-hidden" for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search the guide…" data-doc-search></div>
+    <h2>Getting started</h2><a href="#start-what">What Sonar is</a><a href="#start-requirements">Requirements</a><h2>Installation</h2><a href="#install-quick">Quick start</a><a href="#install-env">Environment</a><a href="#install-seed">Seeding and demo data</a><h2>Configuration</h2><a href="#config-branding">Branding & theme</a><a href="#config-menus">Menus & redirects</a><h2>Content Studio</h2><a href="#cms-editor">The editor</a><a href="#cms-blocks">Sections & presets</a><a href="#cms-publish">Drafts, revisions & translations</a><h2>Space console</h2><a href="#space-overview">Surfaces</a><a href="#space-users">Staff & permissions</a><h2>Marketplace flows</h2><a href="#market-jobs">Jobs & applications</a><a href="#market-people">Companies & candidates</a><a href="#market-commerce">Products, services & projects</a><h2>Email & newsletter</h2><a href="#email-studio">Email Studio</a><h2>Payments</h2><a href="#payments-providers">Providers & webhooks</a><h2>Media & CDN</h2><a href="#media-library">Media library</a><h2>Licensing & editions</h2><a href="#licensing">How editions work</a><h2>Internationalization</h2><a href="#i18n-languages">Languages & RTL</a><h2>Deployment</h2><a href="#deployment-vps">VPS deployment</a><a href="#deployment-dist">Distribution archives</a><h2>Testing</h2><a href="#testing-run">Run the suite</a><a href="#testing-screenshots">Screenshot freshness</a><h2>Support & FAQ</h2><a href="#faq">FAQ</a>
+  </aside>
+  <article class="docs-article">
+    <section class="doc-section" id="start-what" data-doc-section><h2>What Sonar is</h2>
+<p>Sonar is a multivendor hiring marketplace and content platform. Candidates build profiles and apply for jobs; employers post roles and manage pipelines; vendors sell digital products and services; staff run everything from the <strong>Space</strong> console and edit pages in <strong>Content Studio</strong>.</p>
+<p>The backend is Django 5.2. The public site and the staff console are server-rendered templates with vanilla JavaScript - there is no frontend build step.</p>
+<div class="callout"><strong>Editions:</strong> the same codebase ships as Dakidarts (LicenseHub enforced), Codester (no hub enforcement) or Demo (read-only). All configuration lives in the database, not the source.</div></section><section class="doc-section" id="start-requirements" data-doc-section><h2>Requirements</h2>
+<ul><li>Python 3.11 - 3.14</li><li>SQLite for a quick start, PostgreSQL for production</li><li>Pillow for image variants, optional S3 + CloudFront for media</li><li>A payment provider (Stripe, PayPal or Flutterwave) only if you sell</li></ul></section><section class="doc-section" id="install-quick" data-doc-section><h2>Quick start</h2>
+<div class="code-block"><pre>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py seed_sonar
+python manage.py runserver</pre></div>
+<p class="mt-3">The seeded owner is <strong>admin@sonar.local</strong> with password <strong>sonar-demo</strong>. Change it immediately in Space → Users.</p>
+<p>Open <span class="code-inline">/space/</span> for the staff console, <span class="code-inline">/space/pages/</span> for Content Studio and <span class="code-inline">/account/</span> for the customer dashboard.</p></section><section class="doc-section" id="install-env" data-doc-section><h2>Environment</h2>
+<p>Copy <span class="code-inline">.env.example</span> to <span class="code-inline">.env</span>. The important values:</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><span class="code-inline">DJANGO_SECRET_KEY</span></td><td>Required in production; also derives the key for encrypted database secrets.</td></tr>
+<tr><td><span class="code-inline">DJANGO_DEBUG</span></td><td>False in production.</td></tr>
+<tr><td><span class="code-inline">DJANGO_ALLOWED_HOSTS</span></td><td>Comma-separated host names.</td></tr>
+<tr><td><span class="code-inline">SONAR_EDITION</span></td><td><span class="code-inline">dakidarts</span>, <span class="code-inline">codester</span> or <span class="code-inline">demo</span>.</td></tr>
+<tr><td><span class="code-inline">POSTGRES_DB</span></td><td>Leave empty for SQLite; set all POSTGRES_* values for PostgreSQL.</td></tr>
+<tr><td><span class="code-inline">LICENSE_ENFORCEMENT</span></td><td>Defaults to on for the Dakidarts edition.</td></tr>
+</tbody></table></div>
+<p class="mt-3">Payment, SMTP, storage and social-provider credentials can also be managed from Space after install.</p></section><section class="doc-section" id="install-seed" data-doc-section><h2>Seeding and demo data</h2>
+<p><span class="code-inline">python manage.py seed_sonar</span> is idempotent. It creates the owner account, site settings, menus, taxonomy, demo companies, jobs, candidates, products, services, projects, blog posts, a newsletter list, a banner and the CMS pages (home, about, how it works, categories, pricing, FAQ, contact, legal and 404).</p>
+<p>To start from an empty database instead, skip the seed and create an owner with <span class="code-inline">python manage.py createsuperuser</span>.</p></section><section class="doc-section" id="config-branding" data-doc-section><h2>Branding & theme</h2>
+<p>Space → Settings has tabs for <strong>General</strong>, <strong>Branding</strong>, <strong>Appearance</strong>, <strong>Social</strong>, <strong>Commerce</strong>, <strong>Features</strong>, <strong>Announcement</strong>, <strong>Analytics IDs</strong>, <strong>Storage &amp; CDN</strong> and <strong>Email &amp; SMTP</strong>.</p>
+<p>Brand name, domain, support email/phone, address, social handles, logos and favicon are all data. Appearance controls primary/secondary/accent colors, light and dark palettes, fonts, radii and container width; the values are emitted as CSS variables to both the public site and the console.</p>
+<div class="callout warn"><strong>Nothing is hardcoded.</strong> Templates read <span class="code-inline">brand.*</span> from <span class="code-inline">SiteSettings</span> - a new buyer only edits settings.</div></section><section class="doc-section" id="config-menus" data-doc-section><h2>Menus & redirects</h2>
+<p>Space → Menus manages header, footer, legal and account navigation with nested items. Space → Redirects keeps 301/302/410 rules; CMS pages also create a redirect automatically when their path changes.</p></section><section class="doc-section" id="cms-editor" data-doc-section><h2>The editor</h2>
+<p>Open Space → Pages and press Edit. The editor has four areas:</p>
+<ul><li><strong>Left rail</strong> - regions (header, main, sidebar, footer), section list, drag to reorder, add section, page settings.</li><li><strong>Center</strong> - server-rendered preview at desktop/tablet/mobile widths. Click a section in the preview to select it.</li><li><strong>Right rail</strong> - Section, Page, SEO and Translate tabs. Field widgets are generated from the section schema (text, rich text, image, list, select, checkbox...).</li><li><strong>Topbar</strong> - undo/redo, device, language, preview, discard, save draft and publish.</li></ul>
+<p>Drafts autosave every few seconds with an optimistic version check. If another tab saved first you get a conflict instead of silent overwrites.</p></section><section class="doc-section" id="cms-blocks" data-doc-section><h2>Sections & presets</h2>
+<p>33 section types ship: hero, page header, rich text, image, image + text, stats, featured jobs, job search, job categories, browse tabs, companies, candidates, blog, products, services, projects, testimonials, FAQ, pricing, CTA, newsletter, logo row, timeline, team, contact form, gallery, video, quote, tabs/accordion, banner slot, HTML embed, divider, benefits grid, how-it-works paths and popular cities.</p>
+<p>To add your own, register a <span class="code-inline">BlockDefinition</span> in <span class="code-inline">apps/cms/blocks/library.py</span>, add a template in <span class="code-inline">templates/cms/blocks/</span> and (if it needs data) a provider in <span class="code-inline">apps/cms/providers.py</span>. The editor, validation and translations are generated automatically.</p></section><section class="doc-section" id="cms-publish" data-doc-section><h2>Drafts, revisions & translations</h2>
+<p>Public views only read published blocks. Publishing syncs the document, captures a revision and writes an audit entry. Version history can restore any revision into the draft. The Translate tab edits <span class="code-inline">PageBlock.translations[lang]</span> - empty fields fall back to the default language.</p></section><section class="doc-section" id="space-overview" data-doc-section><h2>Surfaces</h2>
+<p>Everything staff need is under <span class="code-inline">/space/</span>: dashboard, analytics, pages, blog, projects, services, products, media, comments, menus, redirects, taxonomy, jobs, applications, companies, candidates, interviews, plans, reports, orders, payments, payouts, coupons, reviews, vendors, subscribers, lists, segments, campaigns, Email Studio, templates, providers, banners, notifications, broadcasts, inbox, tickets, canned responses, inquiries, users, settings, license, audit and health.</p>
+<p>Lists are paginated and searchable, with thumbnails for image-bearing rows and icons for everything else. Filters live in a drawer; details use tabs.</p></section><section class="doc-section" id="space-users" data-doc-section><h2>Staff & permissions</h2>
+<p>Roles are candidate, employer, vendor, staff and admin. Staff access is <span class="code-inline">is_staff</span> plus an optional <span class="code-inline">space_permissions</span> list of path prefixes. Admins can do everything; the audit log records every staff mutation.</p></section><section class="doc-section" id="market-jobs" data-doc-section><h2>Jobs & applications</h2>
+<p>Employers post jobs from <span class="code-inline">/account/post-job/</span>. Jobs can require moderation before going public. Candidates apply in three steps; each application has a status pipeline (submitted → reviewing → shortlisted → interview → offer → hired / rejected), notes and interviews. Status changes notify the candidate.</p></section><section class="doc-section" id="market-people" data-doc-section><h2>Companies & candidates</h2>
+<p>Company profiles include verification, reviews, followers and team memberships. Candidate profiles are public by default, with skills, experience, education, portfolio, availability, rate and résumé uploads kept private.</p></section><section class="doc-section" id="market-commerce" data-doc-section><h2>Products, services & projects</h2>
+<p>Vendors sell digital products through cart → checkout → payment → download entitlement. Services take inquiries, and projects are a showcase collection. All three share the category/tag taxonomy.</p></section><section class="doc-section" id="email-studio" data-doc-section><h2>Email Studio</h2>
+<p>Manage lists, double opt-in, subscribers, segments, templates and campaigns. A campaign can target a list and a segment, preview with merge tags resolved, send a test, then send in batches. Open/click/bounce/unsubscribe events arrive from provider webhooks and update campaign telemetry.</p>
+<p>SMTP and SendGrid, Mailgun, Postmark and SES are supported; credentials are encrypted at rest.</p></section><section class="doc-section" id="payments-providers" data-doc-section><h2>Providers & webhooks</h2>
+<p>Enable Stripe, PayPal or Flutterwave in Space → Payment providers. Each provider stores its mode, public key, secret and webhook secret (encrypted). Checkout creates a payment with a unique reference; webhooks are verified before processing:</p>
+<ul><li>Stripe: HMAC-SHA256 <span class="code-inline">Stripe-Signature</span>.</li><li>PayPal: webhook verification through the PayPal API.</li><li>Flutterwave: <span class="code-inline">verif-hash</span> shared secret.</li></ul>
+<p>Point your provider dashboards at <span class="code-inline">/api/payments/&lt;provider&gt;/</span>. Processed events are idempotent and kept in Space → Webhook events.</p></section><section class="doc-section" id="media-library" data-doc-section><h2>Media library</h2>
+<p>Uploads generate thumb, medium and large renditions with Pillow (SVG, documents and video keep the original). Usage tracking shows where an asset is referenced before you delete it. Trash keeps deleted files recoverable.</p>
+<p>Storage settings switch between local disk and Amazon S3 + CloudFront at runtime; the encrypted access key/secret live in the database when set there, or fall back to AWS_* environment variables.</p></section><section class="doc-section" id="licensing" data-doc-section><h2>How editions work</h2>
+<div class="table-wrap"><table><thead><tr><th>Edition</th><th>Licensing</th></tr></thead><tbody>
+<tr><td><strong>dakidarts</strong></td><td>LicenseHub enforced. Writes and <span class="code-inline">/space/</span> require an active, hub-verified license. Activate in Space → License or with <span class="code-inline">python manage.py license_activate &lt;KEY&gt;</span>.</td></tr>
+<tr><td><strong>codester</strong></td><td>No LicenseHub enforcement; the Codester marketplace license applies.</td></tr>
+<tr><td><strong>demo</strong></td><td>Read-only public demo. Writes are blocked by middleware.</td></tr>
+</tbody></table></div>
+<p>Certificates are Ed25519-signed by LicenseHub and verified locally. There is intentionally no UI toggle that disables enforcement in the Dakidarts edition.</p></section><section class="doc-section" id="i18n-languages" data-doc-section><h2>Languages & RTL</h2>
+<p>en, fr, es, de, pt and ar ship configured. Arabic is RTL. Translations are written by hand in <span class="code-inline">scripts/build_locales.py</span> and compiled with msgfmt - never machine-translated at runtime.</p>
+<p>CMS content is translated per section in the editor's Translate tab. UI templates use <span class="code-inline">{% translate %}</span> and logical CSS properties so RTL works after an actual language switch.</p></section><section class="doc-section" id="deployment-vps" data-doc-section><h2>VPS deployment</h2>
+<p>The reference deployment runs at <span class="code-inline">/home/dakid/djapps/sonar</span> with gunicorn on port <strong>8044</strong>, nginx in front, demo at <span class="code-inline">demo-sonar.dakidarts.com</span> and docs at <span class="code-inline">sonar.dakidarts.com</span>.</p>
+<div class="code-block"><pre>sudo cp deploy/gunicorn.service /etc/systemd/system/sonar.service
+sudo systemctl enable --now sonar
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/sonar
+sudo certbot --nginx -d demo-sonar.dakidarts.com
+bash deploy/healthcheck.sh</pre></div>
+<p>See <span class="code-inline">deploy/README.md</span> for the full first-install and update procedure.</p></section><section class="doc-section" id="deployment-dist" data-doc-section><h2>Distribution archives</h2>
+<p><span class="code-inline">scripts/build_distribution.py --edition dakidarts</span> (or <span class="code-inline">codester</span> / <span class="code-inline">demo</span>) builds the sale archive with the right <span class="code-inline">.env.example</span>, install notes and license file. Archives exclude the virtualenv, database, media and git history.</p></section><section class="doc-section" id="testing-run" data-doc-section><h2>Run the suite</h2>
+<div class="code-block"><pre>python -m pytest -q
+# or a focused slice
+python -m pytest tests/test_mvp.py -q</pre></div>
+<p>The suite covers public pages, staff-only Space access, the CMS draft/publish flow, job applications, newsletter signup, messaging, notifications, banner tracking, Email Studio, campaign delivery, search/sitemap and a guard that renders every registered CMS block. Seeded CMS pages are also crawled for HTTP 200.</p></section><section class="doc-section" id="testing-screenshots" data-doc-section><h2>Screenshot freshness</h2>
+<p>Documentation screenshots are captured from the running app. The manifest records when; <span class="code-inline">--check</span> fails when a template, static file or app module changed after the capture, so docs are refreshed with their source.</p>
+<div class="code-block"><pre>python scripts/capture_docs_screenshots.py          # refresh
+python scripts/capture_docs_screenshots.py --check  # CI: fail when stale</pre></div></section><section class="doc-section" id="faq" data-doc-section><h2>FAQ</h2>
+<details class="faq"><summary>Where do I change the site name, logo or colors?</summary><p>Space → Settings → General / Branding / Appearance. Everything is stored in the database.</p></details>
+<details class="faq"><summary>Where do public contact messages go?</summary><p>Space → Inbox. Ticket replies live in Space → Tickets and the customer's account area.</p></details>
+<details class="faq"><summary>Why does the demo reject my changes?</summary><p>The demo edition is read-only by design. Writes return a demo_read_only error.</p></details>
+<details class="faq"><summary>Can I use PostgreSQL?</summary><p>Yes - set POSTGRES_DB (and the other POSTGRES_* values) in .env and re-run migrations.</p></details>
+<details class="faq"><summary>Where are private files kept?</summary><p>Résumés, product files and invoices are stored under <span class="code-inline">media/private/</span> and only served by authenticated views.</p></details>
+<p class="mt-4">Still stuck? Open a ticket from your account or email the support address configured in Space → Settings.</p></section>
+    <div class="no-results" data-doc-empty><i class="bi bi-search"></i><p class="mt-2 mb-0">No section matches that search.</p></div>
+  </article>
+</div></section>
+</main>
+<footer class="docs-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="docs-brand" href="index.html"><img src="assets/img/logo-mark.svg" alt=""><span>Sonar <small>Docs</small></span></a>
+        <p class="mt-3">A multivendor hiring marketplace and content platform built with Django. Documentation for buyers, developers and the people running the site.</p>
+        <div class="social-row">
+          <a href="https://dakidarts.com" aria-label="Dakid Arts"><i class="bi bi-globe2"></i></a>
+          <a href="https://www.codester.com" aria-label="Codester"><i class="bi bi-box-arrow-up-right"></i></a>
+          <a href="https://demo-sonar.dakidarts.com" aria-label="Live demo"><i class="bi bi-play-btn"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Product</h4><a href="features.html">Features</a><a href="index.html#editions">Editions</a><a href="docs.html#install">Installation</a><a href="docs.html#content-studio">Content Studio</a><a href="docs.html#space-console">Space console</a></div>
+      <div class="footer-col"><h4>Resources</h4><a href="docs.html">Documentation</a><a href="docs.html#deployment">Deployment</a><a href="docs.html#testing">Testing</a><a href="docs.html#i18n">Languages &amp; RTL</a><a href="https://demo-sonar.dakidarts.com" target="_blank" rel="noopener">Live demo</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a><a href="https://www.codester.com" target="_blank" rel="noopener">Codester</a><a href="docs.html#licensing-editions">Licensing</a><a href="docs.html#faq">FAQ</a><a href="docs.html#support">Support</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sonar · Dakid Arts. All rights reserved.</span>
+      <div class="chips"><span class="chip"><i class="bi bi-camera"></i> Screenshots 19 Dec 2026</span><span class="chip"><i class="bi bi-translate"></i> EN · FR · ES · DE · PT · AR</span><span class="chip"><i class="bi bi-badge-cc"></i> Dakidarts · Codester · Demo</span></div>
+    </div>
+  </div>
+</footer>
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <strong data-lightbox-caption></strong>
+      <span class="lightbox-counter" data-lightbox-counter></span>
+      <button type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="bi bi-chevron-left"></i></button>
+      <button type="button" data-lightbox-next aria-label="Next screenshot"><i class="bi bi-chevron-right"></i></button>
+      <button type="button" data-lightbox-close aria-label="Close preview"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <img data-lightbox-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+  </div>
+</dialog>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>
