@@ -225,7 +225,7 @@ def index_page():
         for icon, title, body, href in features
     )
     editions = [
-        ("Dakidarts edition", "Sold on dakidarts.com", "For production sites that use our LicenseHub.", ["LicenseHub activation in Space", "Signed certificate verification", "Direct updates from Dakid Arts", "Full source, no per-seat limits"], f"{STORE}/shop/sonar", "Get it on dakidarts.com", True),
+        ("Dakidarts edition", "Sold on dakidarts.com", "For production sites that use our LicenseHub.", ["LicenseHub activation in Space", "Signed certificate verification", "Direct updates from Dakid Arts", "Full source code included"], f"{STORE}/shop/sonar", "Get it on dakidarts.com", True),
         ("Codester edition", "Sold on Codester", "For buyers using the Codester marketplace license.", ["No LicenseHub dependency", "Marketplace license applies", "Same full feature set", "Use for your site or a client site"], CODESTER, "Get it on Codester", False),
         ("Demo edition", "Free public preview", "Explore the product read-only before you buy.", ["Read-only public demo", "Real CMS, Space and marketplace", "No writes, no configuration", "No license prompt"], DEMO, "Open the live demo", False),
     ]
@@ -257,10 +257,10 @@ def index_page():
 </section>
 <section class="section-sm"><div class="container"><div class="stats-band">
   <div class="stat-cell"><strong>21</strong><span>Django apps</span></div>
-  <div class="stat-cell"><strong>33</strong><span>CMS sections</span></div>
+  <div class="stat-cell"><strong>36</strong><span>CMS sections</span></div>
   <div class="stat-cell"><strong>6</strong><span>Languages + RTL</span></div>
   <div class="stat-cell"><strong>3</strong><span>Editions</span></div>
-  <div class="stat-cell"><strong>14+</strong><span>Regression tests</span></div>
+  <div class="stat-cell"><strong>134</strong><span>Regression tests</span></div>
 </div></div></section>
 <section class="section" id="features">
   <div class="container">
@@ -321,11 +321,11 @@ def features_page():
     sections = "\n".join([
         split("content-studio", "Content Studio", "Build pages visually, publish safely.",
               "A Shopify-style editor with a section rail, responsive preview and a schema-driven settings panel. Every section is reusable across pages.",
-              ["33 reusable sections, from heroes to job grids", "Draft → publish with revisions and restorable history", "Per-section translation overrides for six locales", "Saved section presets, page templates and edit locks", "Signed preview tokens keep drafts private"],
+              ["36 reusable sections, from heroes to job grids", "Draft → publish with revisions and restorable history", "Per-section translation overrides for six locales", "Saved section presets, page templates and edit locks", "Signed preview tokens keep drafts private"],
               "content-studio", "space/editor/<uuid>/", "Content Studio visual editor"),
         split("space-console", "Space console", "One console for every moving part.",
               "The staff dashboard is built on a shared UI framework with a declarative resource registry: lists, search, filters, pagination, thumbnails, detail tabs, edit forms and CSV export.",
-              ["Resource registry covers 30+ models", "Settings with tabbed configuration forms", "Analytics, health probes, audit log and license status", "Media library with variants, usage and trash", "Role-aware navigation and staff permissions"],
+              ["Resource registry covers 45 models", "Settings with tabbed configuration forms", "Analytics, health probes, audit log and license status", "Media library with variants, usage and trash", "Role-aware navigation and staff permissions"],
               "space-overview", "space/", "Space console dashboard", reverse=True),
         split("marketplace", "Marketplace", "Jobs, talent and companies in one graph.",
               "Candidates apply in three calm steps; employers review pipelines and schedule interviews; companies verify their profile and collect reviews.",
@@ -388,7 +388,7 @@ DOC_SECTIONS = [
 <tr><td><span class="code-inline">DJANGO_ALLOWED_HOSTS</span></td><td>Comma-separated host names.</td></tr>
 <tr><td><span class="code-inline">SONAR_EDITION</span></td><td><span class="code-inline">dakidarts</span>, <span class="code-inline">codester</span> or <span class="code-inline">demo</span>.</td></tr>
 <tr><td><span class="code-inline">POSTGRES_DB</span></td><td>Leave empty for SQLite; set all POSTGRES_* values for PostgreSQL.</td></tr>
-<tr><td><span class="code-inline">LICENSE_ENFORCEMENT</span></td><td>Defaults to on for the Dakidarts edition.</td></tr>
+<tr><td><span class="code-inline">LICENSE_ENFORCEMENT</span></td><td>On by default in production for the Dakidarts edition; leave unset.</td></tr>
 </tbody></table></div>
 <p class="mt-3">Payment, SMTP, storage and social-provider credentials can also be managed from Space after install.</p>"""),
         ("install-seed", "Seeding and demo data", """
@@ -409,7 +409,7 @@ DOC_SECTIONS = [
 <ul><li><strong>Left rail</strong> - regions (header, main, sidebar, footer), section list, drag to reorder, add section, page settings.</li><li><strong>Center</strong> - server-rendered preview at desktop/tablet/mobile widths. Click a section in the preview to select it.</li><li><strong>Right rail</strong> - Section, Page, SEO and Translate tabs. Field widgets are generated from the section schema (text, rich text, image, list, select, checkbox...).</li><li><strong>Topbar</strong> - undo/redo, device, language, preview, discard, save draft and publish.</li></ul>
 <p>Drafts autosave every few seconds with an optimistic version check. If another tab saved first you get a conflict instead of silent overwrites.</p>"""),
         ("cms-blocks", "Sections & presets", """
-<p>33 section types ship: hero, page header, rich text, image, image + text, stats, featured jobs, job search, job categories, browse tabs, companies, candidates, blog, products, services, projects, testimonials, FAQ, pricing, CTA, newsletter, logo row, timeline, team, contact form, gallery, video, quote, tabs/accordion, banner slot, HTML embed, divider, benefits grid, how-it-works paths and popular cities.</p>
+<p>36 section types ship: hero, page header, rich text, image, image + text, stats, featured jobs, job search, job categories, browse tabs, companies, candidates, blog, products, services, projects, testimonials, FAQ, pricing, CTA, newsletter, logo row, timeline, team, contact form, gallery, video, quote, tabs/accordion, banner slot, HTML embed, divider, benefits grid, how-it-works paths, popular cities and app promo.</p>
 <p>To add your own, register a <span class="code-inline">BlockDefinition</span> in <span class="code-inline">apps/cms/blocks/library.py</span>, add a template in <span class="code-inline">templates/cms/blocks/</span> and (if it needs data) a provider in <span class="code-inline">apps/cms/providers.py</span>. The editor, validation and translations are generated automatically.</p>"""),
         ("cms-publish", "Drafts, revisions & translations", """
 <p>Public views only read published blocks. Publishing syncs the document, captures a revision and writes an audit entry. Version history can restore any revision into the draft. The Translate tab edits <span class="code-inline">PageBlock.translations[lang]</span> - empty fields fall back to the default language.</p>"""),
@@ -448,7 +448,7 @@ DOC_SECTIONS = [
     ("licensing-editions", "Licensing & editions", [
         ("licensing", "How editions work", """
 <div class="table-wrap"><table><thead><tr><th>Edition</th><th>Licensing</th></tr></thead><tbody>
-<tr><td><strong>dakidarts</strong></td><td>LicenseHub enforced. Writes and <span class="code-inline">/space/</span> require an active, hub-verified license. Activate in Space → License or with <span class="code-inline">python manage.py license_activate &lt;KEY&gt;</span>.</td></tr>
+<tr><td><strong>dakidarts</strong></td><td>LicenseHub enforced. Writes and <span class="code-inline">/space/</span> require an active, hub-verified license. Sign in as staff and activate in Space → License.</td></tr>
 <tr><td><strong>codester</strong></td><td>No LicenseHub enforcement; the Codester marketplace license applies.</td></tr>
 <tr><td><strong>demo</strong></td><td>Read-only public demo. Writes are blocked by middleware.</td></tr>
 </tbody></table></div>
@@ -493,9 +493,13 @@ python manage.py migrate
 python manage.py seed_sonar
 python manage.py runserver"""
 CODE2 = """sudo cp deploy/gunicorn.service /etc/systemd/system/sonar.service
-sudo systemctl enable --now sonar
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/sonar
+sudo systemctl daemon-reload && sudo systemctl enable --now sonar
+sudo cp deploy/nginx-bootstrap.conf /etc/nginx/sites-available/sonar
+sudo ln -sf /etc/nginx/sites-available/sonar /etc/nginx/sites-enabled/sonar
+sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d demo-sonar.dakidarts.com
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/sonar
+sudo nginx -t && sudo systemctl reload nginx
 bash deploy/healthcheck.sh"""
 CODE3 = """python -m pytest -q
 # or a focused slice

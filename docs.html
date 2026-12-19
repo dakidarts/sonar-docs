@@ -64,7 +64,7 @@ python manage.py runserver</pre></div>
 <tr><td><span class="code-inline">DJANGO_ALLOWED_HOSTS</span></td><td>Comma-separated host names.</td></tr>
 <tr><td><span class="code-inline">SONAR_EDITION</span></td><td><span class="code-inline">dakidarts</span>, <span class="code-inline">codester</span> or <span class="code-inline">demo</span>.</td></tr>
 <tr><td><span class="code-inline">POSTGRES_DB</span></td><td>Leave empty for SQLite; set all POSTGRES_* values for PostgreSQL.</td></tr>
-<tr><td><span class="code-inline">LICENSE_ENFORCEMENT</span></td><td>Defaults to on for the Dakidarts edition.</td></tr>
+<tr><td><span class="code-inline">LICENSE_ENFORCEMENT</span></td><td>On by default in production for the Dakidarts edition; leave unset.</td></tr>
 </tbody></table></div>
 <p class="mt-3">Payment, SMTP, storage and social-provider credentials can also be managed from Space after install.</p></section><section class="doc-section" id="install-seed" data-doc-section><h2>Seeding and demo data</h2>
 <p><span class="code-inline">python manage.py seed_sonar</span> is idempotent. It creates the owner account, site settings, menus, taxonomy, demo companies, jobs, candidates, products, services, projects, blog posts, a newsletter list, a banner and the CMS pages (home, about, how it works, categories, pricing, FAQ, contact, legal and 404).</p>
@@ -76,7 +76,7 @@ python manage.py runserver</pre></div>
 <p>Open Space → Pages and press Edit. The editor has four areas:</p>
 <ul><li><strong>Left rail</strong> - regions (header, main, sidebar, footer), section list, drag to reorder, add section, page settings.</li><li><strong>Center</strong> - server-rendered preview at desktop/tablet/mobile widths. Click a section in the preview to select it.</li><li><strong>Right rail</strong> - Section, Page, SEO and Translate tabs. Field widgets are generated from the section schema (text, rich text, image, list, select, checkbox...).</li><li><strong>Topbar</strong> - undo/redo, device, language, preview, discard, save draft and publish.</li></ul>
 <p>Drafts autosave every few seconds with an optimistic version check. If another tab saved first you get a conflict instead of silent overwrites.</p></section><section class="doc-section" id="cms-blocks" data-doc-section><h2>Sections & presets</h2>
-<p>33 section types ship: hero, page header, rich text, image, image + text, stats, featured jobs, job search, job categories, browse tabs, companies, candidates, blog, products, services, projects, testimonials, FAQ, pricing, CTA, newsletter, logo row, timeline, team, contact form, gallery, video, quote, tabs/accordion, banner slot, HTML embed, divider, benefits grid, how-it-works paths and popular cities.</p>
+<p>36 section types ship: hero, page header, rich text, image, image + text, stats, featured jobs, job search, job categories, browse tabs, companies, candidates, blog, products, services, projects, testimonials, FAQ, pricing, CTA, newsletter, logo row, timeline, team, contact form, gallery, video, quote, tabs/accordion, banner slot, HTML embed, divider, benefits grid, how-it-works paths, popular cities and app promo.</p>
 <p>To add your own, register a <span class="code-inline">BlockDefinition</span> in <span class="code-inline">apps/cms/blocks/library.py</span>, add a template in <span class="code-inline">templates/cms/blocks/</span> and (if it needs data) a provider in <span class="code-inline">apps/cms/providers.py</span>. The editor, validation and translations are generated automatically.</p></section><section class="doc-section" id="cms-publish" data-doc-section><h2>Drafts, revisions & translations</h2>
 <p>Public views only read published blocks. Publishing syncs the document, captures a revision and writes an audit entry. Version history can restore any revision into the draft. The Translate tab edits <span class="code-inline">PageBlock.translations[lang]</span> - empty fields fall back to the default language.</p></section><section class="doc-section" id="space-overview" data-doc-section><h2>Surfaces</h2>
 <p>Everything staff need is under <span class="code-inline">/space/</span>: dashboard, analytics, pages, blog, projects, services, products, media, comments, menus, redirects, taxonomy, jobs, applications, companies, candidates, interviews, plans, reports, orders, payments, payouts, coupons, reviews, vendors, subscribers, lists, segments, campaigns, Email Studio, templates, providers, banners, notifications, broadcasts, inbox, tickets, canned responses, inquiries, users, settings, license, audit and health.</p>
@@ -93,7 +93,7 @@ python manage.py runserver</pre></div>
 <p>Uploads generate thumb, medium and large renditions with Pillow (SVG, documents and video keep the original). Usage tracking shows where an asset is referenced before you delete it. Trash keeps deleted files recoverable.</p>
 <p>Storage settings switch between local disk and Amazon S3 + CloudFront at runtime; the encrypted access key/secret live in the database when set there, or fall back to AWS_* environment variables.</p></section><section class="doc-section" id="licensing" data-doc-section><h2>How editions work</h2>
 <div class="table-wrap"><table><thead><tr><th>Edition</th><th>Licensing</th></tr></thead><tbody>
-<tr><td><strong>dakidarts</strong></td><td>LicenseHub enforced. Writes and <span class="code-inline">/space/</span> require an active, hub-verified license. Activate in Space → License or with <span class="code-inline">python manage.py license_activate &lt;KEY&gt;</span>.</td></tr>
+<tr><td><strong>dakidarts</strong></td><td>LicenseHub enforced. Writes and <span class="code-inline">/space/</span> require an active, hub-verified license. Sign in as staff and activate in Space → License.</td></tr>
 <tr><td><strong>codester</strong></td><td>No LicenseHub enforcement; the Codester marketplace license applies.</td></tr>
 <tr><td><strong>demo</strong></td><td>Read-only public demo. Writes are blocked by middleware.</td></tr>
 </tbody></table></div>
@@ -102,9 +102,13 @@ python manage.py runserver</pre></div>
 <p>CMS content is translated per section in the editor's Translate tab. UI templates use <span class="code-inline">{% translate %}</span> and logical CSS properties so RTL works after an actual language switch.</p></section><section class="doc-section" id="deployment-vps" data-doc-section><h2>VPS deployment</h2>
 <p>The reference deployment runs at <span class="code-inline">/home/dakid/djapps/sonar</span> with gunicorn on port <strong>8044</strong>, nginx in front, demo at <span class="code-inline">demo-sonar.dakidarts.com</span> and docs at <span class="code-inline">sonar.dakidarts.com</span>.</p>
 <div class="code-block"><pre>sudo cp deploy/gunicorn.service /etc/systemd/system/sonar.service
-sudo systemctl enable --now sonar
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/sonar
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now sonar
+sudo cp deploy/nginx-bootstrap.conf /etc/nginx/sites-available/sonar
+sudo ln -sf /etc/nginx/sites-available/sonar /etc/nginx/sites-enabled/sonar
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
 sudo certbot --nginx -d demo-sonar.dakidarts.com
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/sonar
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
 bash deploy/healthcheck.sh</pre></div>
 <p>See <span class="code-inline">deploy/README.md</span> for the full first-install and update procedure.</p></section><section class="doc-section" id="deployment-dist" data-doc-section><h2>Distribution archives</h2>
 <p><span class="code-inline">scripts/build_distribution.py --edition dakidarts</span> (or <span class="code-inline">codester</span> / <span class="code-inline">demo</span>) builds the sale archive with the right <span class="code-inline">.env.example</span>, install notes and license file. Archives exclude the virtualenv, database, media and git history.</p></section><section class="doc-section" id="testing-run" data-doc-section><h2>Run the suite</h2>
