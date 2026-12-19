@@ -45,6 +45,7 @@ GROUPS = {
         ("space-overview", "Staff dashboard"),
         ("space-jobs", "Jobs management"),
         ("space-pages", "Pages"),
+        ("space-sign-in-providers", "Sign-in providers"),
         ("content-studio", "Content Studio editor"),
         ("space-settings", "Settings tabs"),
         ("space-analytics", "Analytics"),
