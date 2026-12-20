@@ -260,7 +260,7 @@ def index_page():
   <div class="stat-cell"><strong>36</strong><span>CMS sections</span></div>
   <div class="stat-cell"><strong>6</strong><span>Languages + RTL</span></div>
   <div class="stat-cell"><strong>3</strong><span>Editions</span></div>
-  <div class="stat-cell"><strong>134</strong><span>Regression tests</span></div>
+  <div class="stat-cell"><strong>139</strong><span>Regression tests</span></div>
 </div></div></section>
 <section class="section" id="features">
   <div class="container">
