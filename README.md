@@ -1,0 +1,103 @@
+<p align="center">
+  <img src="assets/img/logo-mark.svg" alt="Sonar" width="72" height="72">
+</p>
+
+<h1 align="center">Sonar Documentation</h1>
+
+<p align="center">
+  The public manual for <strong>Sonar</strong> - a multivendor hiring marketplace and content platform built with Django.
+</p>
+
+<p align="center">
+  <a href="https://sonar.dakidarts.com"><strong>Read the docs</strong></a> ·
+  <a href="https://demo-sonar.dakidarts.com">Live demo</a> ·
+  <a href="https://dakidarts.com">Dakid Arts</a>
+</p>
+
+<p align="center">
+  <img alt="Django" src="https://img.shields.io/badge/Django-5.2-0C4B33?logo=django&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-314%20passing-2ea44f">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20ES%20%C2%B7%20DE%20%C2%B7%20PT%20%C2%B7%20AR-13547a">
+  <img alt="Editions" src="https://img.shields.io/badge/editions-Dakidarts%20%C2%B7%20Codester%20%C2%B7%20Demo-0f766e">
+  <img alt="License" src="https://img.shields.io/badge/license-Commercial-5d7381">
+</p>
+
+![Sonar homepage](img/screenshots/home.png)
+
+## What is Sonar?
+
+Sonar brings **jobs, companies, candidates, products, services and projects** together on one calm platform:
+
+- **Jobs & applications** - moderated listings, three-step apply, pipelines, interviews, offers, saved jobs and alerts.
+- **Talent & companies** - verified employer profiles with reviews, public candidate portfolios, saved candidates and invites.
+- **Marketplace** - vendor storefronts, digital products, carts, coupons, orders, download entitlements and payouts.
+- **Services & projects** - service offers with inquiries, and a project showcase.
+- **Content Studio** - a visual, block-based CMS editor with drafts, revisions, locks, per-language overrides and section presets.
+- **Space console** - one staff console for every collection, with paginated lists, filters, drawers, analytics, media, email, support and settings.
+- **Email Studio** - a block-based email editor, transactional template registry, campaigns, segments, providers and delivery telemetry.
+- **Platform** - REST API with scoped tokens, outbound webhooks, subscriptions with PDF invoices, affiliates, waitlist, PWA, search backends, backups and calendar feeds.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="img/screenshots/jobs.png" alt="Job listing"><br><sub><strong>Jobs</strong> - filters, salary transparency, verified employers</sub></td>
+    <td width="50%"><img src="img/screenshots/space-overview.png" alt="Space console"><br><sub><strong>Space console</strong> - the staff dashboard</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="img/screenshots/content-studio.png" alt="Content Studio"><br><sub><strong>Content Studio</strong> - the visual CMS editor</sub></td>
+    <td width="50%"><img src="img/screenshots/email-studio.png" alt="Email Studio"><br><sub><strong>Email Studio</strong> - templates, campaigns and delivery</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="img/screenshots/products.png" alt="Marketplace"><br><sub><strong>Marketplace</strong> - products from verified vendors</sub></td>
+    <td width="50%"><img src="img/screenshots/space-settings.png" alt="Settings"><br><sub><strong>Settings</strong> - branding, themes, providers and PWA</sub></td>
+  </tr>
+</table>
+
+More screenshots live in [`img/screenshots/`](img/screenshots) and on the [features page](features.html).
+
+## Documentation
+
+- **[index.html](index.html)** - product overview, editions and quick start.
+- **[features.html](features.html)** - the full feature tour with the screenshot gallery.
+- **[docs.html](docs.html)** - the practical guide: installation, configuration, Content Studio, Space, marketplace, email, payments, media/CDN, licensing, i18n, deployment and testing.
+
+Open any page directly in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8080
+```
+
+## Quick start (the product)
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py seed_sonar
+python manage.py runserver
+```
+
+Space console: `/space/` · Content Studio: `/space/pages/` · Account: `/account/` · API: `/api/v1/`
+
+## Editions
+
+| Edition | Where | Licensing |
+| --- | --- | --- |
+| **Dakidarts** | [dakidarts.com](https://dakidarts.com) | LicenseHub enforced |
+| **Codester** | [Codester](https://www.codester.com) | Codester marketplace license, no hub |
+| **Demo** | [demo-sonar.dakidarts.com](https://demo-sonar.dakidarts.com) | Public read-only preview |
+
+## Tech stack
+
+Django 5.2 · Python 3.11-3.14 · PostgreSQL or SQLite · Bootstrap 5 · vanilla JS · Sora & Inter · WhiteNoise · optional S3 + CloudFront · Stripe, PayPal and Flutterwave.
+
+## About this repository
+
+This repository holds only the **public HTML documentation** (generated by [`tools/build_docs.py`](tools/build_docs.py)). Screenshots are captured from the running application by `scripts/capture_docs_screenshots.py` in the webapp repository and must be refreshed whenever a surface changes.
+
+## License
+
+Documentation and screenshots © Dakid Arts. The Sonar source code is commercial software - see the license file in your edition.
