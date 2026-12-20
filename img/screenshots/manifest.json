@@ -1,229 +1,229 @@
 {
-  "captured_at": "2026-12-20T02:02:22.675944+00:00",
+  "captured_at": "2026-12-20T02:07:55.103017+00:00",
   "screenshots": {
     "home": {
       "url": "http://127.0.0.1:8000/",
       "viewport": "desktop",
       "file": "home.png",
       "bytes": 53006,
-      "captured_at": "2026-12-20T02:02:02.957087+00:00"
+      "captured_at": "2026-12-20T02:07:35.428080+00:00"
     },
     "jobs": {
       "url": "http://127.0.0.1:8000/jobs/",
       "viewport": "desktop",
       "file": "jobs.png",
-      "bytes": 53630,
-      "captured_at": "2026-12-20T02:02:03.572095+00:00"
+      "bytes": 53492,
+      "captured_at": "2026-12-20T02:07:36.042492+00:00"
     },
     "job-detail": {
       "url": "http://127.0.0.1:8000/jobs/senior-product-designer/",
       "viewport": "desktop",
       "file": "job-detail.png",
       "bytes": 113458,
-      "captured_at": "2026-12-20T02:02:04.204605+00:00"
+      "captured_at": "2026-12-20T02:07:36.693387+00:00"
     },
     "apply": {
       "url": "http://127.0.0.1:8000/jobs/senior-product-designer/apply/",
       "viewport": "desktop",
       "file": "apply.png",
       "bytes": 77002,
-      "captured_at": "2026-12-20T02:02:04.805531+00:00"
+      "captured_at": "2026-12-20T02:07:37.318984+00:00"
     },
     "companies": {
       "url": "http://127.0.0.1:8000/companies/",
       "viewport": "desktop",
       "file": "companies.png",
       "bytes": 59045,
-      "captured_at": "2026-12-20T02:02:05.409941+00:00"
+      "captured_at": "2026-12-20T02:07:37.928375+00:00"
     },
     "company-detail": {
       "url": "http://127.0.0.1:8000/companies/northbeam-studio/",
       "viewport": "desktop",
       "file": "company-detail.png",
       "bytes": 87752,
-      "captured_at": "2026-12-20T02:02:06.230888+00:00"
+      "captured_at": "2026-12-20T02:07:38.749949+00:00"
     },
     "candidates": {
       "url": "http://127.0.0.1:8000/candidates/",
       "viewport": "desktop",
       "file": "candidates.png",
       "bytes": 60141,
-      "captured_at": "2026-12-20T02:02:06.836938+00:00"
+      "captured_at": "2026-12-20T02:07:39.352747+00:00"
     },
     "blog": {
       "url": "http://127.0.0.1:8000/blog/",
       "viewport": "desktop",
       "file": "blog.png",
       "bytes": 64900,
-      "captured_at": "2026-12-20T02:02:07.446047+00:00"
+      "captured_at": "2026-12-20T02:07:39.963549+00:00"
     },
     "blog-detail": {
       "url": "http://127.0.0.1:8000/blog/hiring-in-2026-signals-that-beat-keywords/",
       "viewport": "desktop",
       "file": "blog-detail.png",
-      "bytes": 75150,
-      "captured_at": "2026-12-20T02:02:08.075346+00:00"
+      "bytes": 75318,
+      "captured_at": "2026-12-20T02:07:40.601616+00:00"
     },
     "products": {
       "url": "http://127.0.0.1:8000/products/",
       "viewport": "desktop",
       "file": "products.png",
       "bytes": 58485,
-      "captured_at": "2026-12-20T02:02:08.673759+00:00"
+      "captured_at": "2026-12-20T02:07:41.203212+00:00"
     },
     "product-detail": {
       "url": "http://127.0.0.1:8000/products/candidate-portfolio-theme-signal/",
       "viewport": "desktop",
       "file": "product-detail.png",
       "bytes": 55800,
-      "captured_at": "2026-12-20T02:02:09.289623+00:00"
+      "captured_at": "2026-12-20T02:07:41.813788+00:00"
     },
     "services": {
       "url": "http://127.0.0.1:8000/services/",
       "viewport": "desktop",
       "file": "services.png",
       "bytes": 73470,
-      "captured_at": "2026-12-20T02:02:09.903405+00:00"
+      "captured_at": "2026-12-20T02:07:42.436538+00:00"
     },
     "projects": {
       "url": "http://127.0.0.1:8000/projects/",
       "viewport": "desktop",
       "file": "projects.png",
       "bytes": 67926,
-      "captured_at": "2026-12-20T02:02:10.514695+00:00"
+      "captured_at": "2026-12-20T02:07:43.024870+00:00"
     },
     "pricing": {
       "url": "http://127.0.0.1:8000/pricing/",
       "viewport": "desktop",
       "file": "pricing.png",
       "bytes": 64402,
-      "captured_at": "2026-12-20T02:02:11.118483+00:00"
+      "captured_at": "2026-12-20T02:07:43.643477+00:00"
     },
     "contact": {
       "url": "http://127.0.0.1:8000/contact/",
       "viewport": "desktop",
       "file": "contact.png",
       "bytes": 50750,
-      "captured_at": "2026-12-20T02:02:11.734621+00:00"
+      "captured_at": "2026-12-20T02:07:44.230432+00:00"
     },
     "search": {
       "url": "http://127.0.0.1:8000/search/?q=design",
       "viewport": "desktop",
       "file": "search.png",
       "bytes": 68053,
-      "captured_at": "2026-12-20T02:02:12.342986+00:00"
+      "captured_at": "2026-12-20T02:07:44.836501+00:00"
     },
     "sitemap": {
       "url": "http://127.0.0.1:8000/sitemap/",
       "viewport": "desktop",
       "file": "sitemap.png",
       "bytes": 75759,
-      "captured_at": "2026-12-20T02:02:12.939394+00:00"
+      "captured_at": "2026-12-20T02:07:45.467192+00:00"
     },
     "not-found": {
       "url": "http://127.0.0.1:8000/this-page-does-not-exist/",
       "viewport": "desktop",
       "file": "not-found.png",
       "bytes": 93887,
-      "captured_at": "2026-12-20T02:02:13.554595+00:00"
+      "captured_at": "2026-12-20T02:07:46.076505+00:00"
     },
     "space-overview": {
       "url": "http://127.0.0.1:8000/space/",
       "viewport": "desktop",
       "file": "space-overview.png",
       "bytes": 94411,
-      "captured_at": "2026-12-20T02:02:14.171705+00:00"
+      "captured_at": "2026-12-20T02:07:46.704103+00:00"
     },
     "space-jobs": {
       "url": "http://127.0.0.1:8000/space/jobs/",
       "viewport": "desktop",
       "file": "space-jobs.png",
       "bytes": 128057,
-      "captured_at": "2026-12-20T02:02:14.808745+00:00"
+      "captured_at": "2026-12-20T02:07:47.344984+00:00"
     },
     "space-settings": {
       "url": "http://127.0.0.1:8000/space/settings/",
       "viewport": "desktop",
       "file": "space-settings.png",
       "bytes": 126444,
-      "captured_at": "2026-12-20T02:02:15.437810+00:00"
+      "captured_at": "2026-12-20T02:07:47.966865+00:00"
     },
     "space-analytics": {
       "url": "http://127.0.0.1:8000/space/analytics/",
       "viewport": "desktop",
       "file": "space-analytics.png",
-      "bytes": 104107,
-      "captured_at": "2026-12-20T02:02:16.054837+00:00"
+      "bytes": 104113,
+      "captured_at": "2026-12-20T02:07:48.593738+00:00"
     },
     "space-media": {
       "url": "http://127.0.0.1:8000/space/media/",
       "viewport": "desktop",
       "file": "space-media.png",
       "bytes": 80068,
-      "captured_at": "2026-12-20T02:02:16.671436+00:00"
+      "captured_at": "2026-12-20T02:07:49.211605+00:00"
     },
     "space-pages": {
       "url": "http://127.0.0.1:8000/space/pages/",
       "viewport": "desktop",
       "file": "space-pages.png",
       "bytes": 123955,
-      "captured_at": "2026-12-20T02:02:17.311730+00:00"
+      "captured_at": "2026-12-20T02:07:49.842522+00:00"
     },
     "content-studio": {
       "url": "http://127.0.0.1:8000/space/pages/",
       "viewport": "desktop",
       "file": "content-studio.png",
       "bytes": 76802,
-      "captured_at": "2026-12-20T02:02:18.657132+00:00"
+      "captured_at": "2026-12-20T02:07:51.133871+00:00"
     },
     "email-studio": {
       "url": "http://127.0.0.1:8000/space/email-studio/",
       "viewport": "desktop",
       "file": "email-studio.png",
       "bytes": 101533,
-      "captured_at": "2026-12-20T02:02:19.304867+00:00"
+      "captured_at": "2026-12-20T02:07:51.764943+00:00"
     },
     "account": {
       "url": "http://127.0.0.1:8000/account/",
       "viewport": "desktop",
       "file": "account.png",
-      "bytes": 77197,
-      "captured_at": "2026-12-20T02:02:20.160402+00:00"
+      "bytes": 79651,
+      "captured_at": "2026-12-20T02:07:52.553077+00:00"
     },
     "messages": {
       "url": "http://127.0.0.1:8000/account/messages/",
       "viewport": "desktop",
       "file": "messages.png",
-      "bytes": 64735,
-      "captured_at": "2026-12-20T02:02:20.771673+00:00"
+      "bytes": 67236,
+      "captured_at": "2026-12-20T02:07:53.165031+00:00"
     },
     "home-mobile": {
       "url": "http://127.0.0.1:8000/",
       "viewport": "mobile",
       "file": "home-mobile.png",
       "bytes": 32716,
-      "captured_at": "2026-12-20T02:02:21.416771+00:00"
+      "captured_at": "2026-12-20T02:07:53.810649+00:00"
     },
     "jobs-mobile": {
       "url": "http://127.0.0.1:8000/jobs/",
       "viewport": "mobile",
       "file": "jobs-mobile.png",
       "bytes": 32286,
-      "captured_at": "2026-12-20T02:02:22.016983+00:00"
+      "captured_at": "2026-12-20T02:07:54.423500+00:00"
     },
     "space-overview-mobile": {
       "url": "http://127.0.0.1:8000/space/",
       "viewport": "mobile",
       "file": "space-overview-mobile.png",
       "bytes": 28843,
-      "captured_at": "2026-12-20T02:02:22.635571+00:00"
+      "captured_at": "2026-12-20T02:07:55.065504+00:00"
     },
     "space-sign-in-providers": {
       "url": "http://127.0.0.1:8000/space/sign-in-providers/",
       "viewport": "desktop",
       "file": "space-sign-in-providers.png",
       "bytes": 97744,
-      "captured_at": "2026-12-20T02:02:17.929932+00:00"
+      "captured_at": "2026-12-20T02:07:50.441463+00:00"
     }
   }
 }
