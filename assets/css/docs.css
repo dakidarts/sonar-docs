@@ -271,3 +271,53 @@ details.faq p { color: var(--muted); margin: 0; font-size: 0.93rem; }
   .doc-section { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* ---------------------------------------------------------------------------
+   Refinements: focus rings, card motion, quick links, release strip
+   --------------------------------------------------------------------------- */
+::selection { background: var(--secondary-soft); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+.hero .badge-pill { margin-bottom: 4px; }
+.hero h1 { letter-spacing: -0.035em; }
+.hero-shot .browser-frame { border-color: var(--line); border-top: 4px solid var(--primary); }
+.feature-card { transition: border-color .15s ease, transform .15s ease; }
+.feature-card:hover { border-color: var(--primary); transform: translateY(-2px); text-decoration: none; }
+.feature-card:hover h3 { color: var(--primary); }
+.card .card-link i { transition: transform .15s ease; }
+.feature-card:hover .card-link i { transform: translateX(3px); }
+.shot { transition: border-color .15s ease, transform .15s ease; }
+.shot:hover { border-color: var(--primary); transform: translateY(-2px); }
+.shot button:focus-visible { outline-offset: -3px; }
+.docs-nav a.nav-cta { background: var(--primary); color: #fff; margin-inline-start: 6px; }
+.docs-nav a.nav-cta:hover { background: var(--accent); color: #fff; }
+[data-theme="dark"] .docs-nav a.nav-cta { color: #08161d; }
+.quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.quick-card { display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 16px 18px; color: var(--ink); transition: border-color .15s ease, transform .15s ease; }
+.quick-card:hover { border-color: var(--primary); text-decoration: none; transform: translateY(-1px); }
+.quick-card .quick-icon { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+.quick-card strong { display: block; font-family: var(--font-heading); font-size: 0.98rem; letter-spacing: -0.01em; }
+.quick-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+.release-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.release-item { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 16px 18px; }
+.release-item .eyebrow { margin-bottom: 4px; }
+.release-item h3 { font-size: 0.98rem; margin-bottom: 4px; }
+.release-item p { color: var(--muted); font-size: 0.84rem; margin: 0; }
+.badge-new { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; background: var(--secondary-soft); color: var(--accent); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; margin-inline-start: 6px; vertical-align: middle; }
+.docs-sidebar a.is-current { background: var(--primary-soft); color: var(--primary); }
+.doc-section { scroll-margin-top: 96px; }
+.code-block { border: 1px solid #24394a; }
+.callout.ok { border-inline-start-color: #15803d; }
+.checks-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 7px; }
+.checks-list li { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: 0.92rem; }
+.checks-list i { color: var(--accent); margin-top: 3px; }
+.table-wrap + .table-wrap { margin-top: 12px; }
+@media (max-width: 1024px) {
+  .quick-grid, .release-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .quick-grid, .release-strip { grid-template-columns: 1fr; }
+  .docs-nav a.nav-cta { margin: 6px 0 0; text-align: center; justify-content: center; display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

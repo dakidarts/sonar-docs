@@ -75,6 +75,46 @@
     });
   }
 
+
+  /* Close the mobile nav after navigating. */
+  if (nav) nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      nav.classList.remove("is-open");
+      if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* Highlight the current guide section in the docs sidebar. */
+  var sideLinks = Array.prototype.slice.call(document.querySelectorAll(".docs-sidebar a[href^='#']"));
+  if (sideLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    sideLinks.forEach(function (link) { byId[link.getAttribute("href").slice(1)] = link; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        sideLinks.forEach(function (link) { link.classList.remove("is-current"); });
+        var active = byId[entry.target.id];
+        if (active) active.classList.add("is-current");
+      });
+    }, { rootMargin: "-96px 0px -70% 0px", threshold: 0 });
+    Object.keys(byId).forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) spy.observe(section);
+    });
+  }
+
+  /* Press / to jump to the guide search from anywhere on the docs page. */
+  var searchInput = document.querySelector("[data-doc-search]");
+  if (searchInput) {
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+      var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      event.preventDefault();
+      searchInput.focus();
+    });
+  }
+
   /* Copy buttons for code blocks. */
   document.querySelectorAll(".code-block").forEach(function (block) {
     var button = document.createElement("button");

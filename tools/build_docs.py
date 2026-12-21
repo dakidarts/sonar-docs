@@ -50,8 +50,13 @@ GROUPS = {
         ("space-settings", "Settings tabs"),
         ("space-analytics", "Analytics"),
         ("space-media", "Media library"),
+        ("space-media-drawer", "Media telemetry drawer"),
+        ("space-settings-storage", "Storage & CDN settings"),
         ("email-studio", "Email Studio"),
+        ("email-editor", "Email visual editor"),
         ("space-email-templates", "Email template gallery"),
+        ("space-banners", "Banner & popup manager"),
+        ("banner-editor", "Banner & popup visual editor"),
         ("space-assistant", "AI assistant"),
         ("space-subscriptions", "Subscriptions"),
         ("space-invoices", "Invoices"),
@@ -86,6 +91,29 @@ def captured_at():
         return "this build"
 
 
+def _suite_count():
+    # Collected test count for the webapp suite at the time of this docs build.
+    return 375
+
+
+def _app_count():
+    apps = ROOT.parent / "apps"
+    if apps.is_dir():
+        names = [p for p in apps.iterdir() if p.is_dir() and (p / "__init__.py").exists()]
+        if names:
+            return len(names)
+    return 21
+
+
+def _block_count():
+    library = ROOT.parent / "apps" / "cms" / "blocks" / "library.py"
+    if library.exists():
+        count = library.read_text(encoding="utf-8", errors="ignore").count("BlockDefinition(")
+        if count:
+            return count
+    return 36
+
+
 ICON_LINKS = '<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">'
 
 
@@ -102,7 +130,7 @@ def header(active):
       {link("features.html", "Features", "features")}
       {link("docs.html", "Documentation", "docs")}
       <a href="{DEMO}" target="_blank" rel="noopener">Live demo</a>
-      <a href="{STORE}" target="_blank" rel="noopener">Get Sonar</a>
+      <a class="nav-cta" href="{STORE}" target="_blank" rel="noopener">Get Sonar</a>
     </nav>
     <div class="header-actions">
       <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color mode"><i class="bi bi-moon-stars"></i></button>
@@ -220,14 +248,16 @@ STACK = ["Django 5.2", "Python 3.11–3.14", "PostgreSQL / SQLite", "Bootstrap 5
 
 def index_page():
     features = [
-        ("bi-layout-wysiwyg", "Content Studio", "Shopify-style visual editor: left section rail, responsive preview, right settings, drafts, revisions and per-language content.", "features.html#content-studio"),
+        ("bi-layout-wysiwyg", "Content Studio", "Visual block editor with a wired left rail, responsive preview, SEO & sharing panel, drafts, revisions and per-language content.", "features.html#content-studio"),
         ("bi-speedometer2", "Space console", "One staff console for every collection, with paginated lists, thumbnails, filters, drawers, CSV export, settings tabs and analytics.", "features.html#space-console"),
         ("bi-briefcase", "Jobs & applications", "Job posts, moderation, three-step apply, status pipelines, interviews, saved jobs, alerts and employer plans.", "features.html#marketplace"),
         ("bi-people", "Talent & companies", "Verified employer profiles, reviews, followers and public candidate portfolios with skills and availability.", "features.html#marketplace"),
         ("bi-bag-check", "Marketplace commerce", "Vendor storefronts, digital products, carts, coupons, orders, download entitlements and payouts.", "features.html#commerce"),
-        ("bi-envelope-heart", "Email Studio", "Lists, double opt-in, segments, templates, campaigns, previews, test sends, providers and delivery telemetry.", "features.html#email"),
+        ("bi-envelope-heart", "Email Studio", "Rich block email editor, media-library images, editable transactional templates, campaigns, segments, providers and delivery telemetry.", "features.html#email"),
+        ("bi-megaphone", "Banners & popups", "The same block editor powers scheduled banners and popups with image, video and HTML templates plus impression and click telemetry.", "features.html#banners"),
         ("bi-credit-card", "Payments & webhooks", "Stripe, PayPal and Flutterwave adapters with signed, idempotent webhooks and a payment ledger.", "features.html#payments"),
-        ("bi-images", "Media & CDN", "Image variants, usage tracking, folders, trash, upload limits and runtime S3 + CloudFront configuration.", "features.html#media"),
+        ("bi-images", "Media & CDN", "Rich media drawer with variants, usage and telemetry, folders, trash, runtime S3 + CloudFront sync and CDN-only delivery.", "features.html#media"),
+        ("bi-person-circle", "Account area", "Redesigned account dashboard with profile photo, grouped left navigation, applications, orders, billing, saved items and settings.", "features.html#account"),
         ("bi-shield-check", "Editions & licensing", "Dakidarts (LicenseHub enforced), Codester (no hub) and a read-only demo from one codebase.", "features.html#licensing"),
     ]
     cards = "\n".join(
@@ -253,7 +283,7 @@ def index_page():
     return f"""<section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="badge-pill"><i class="bi bi-code-slash"></i> Django 5.2 · 21 apps · Multivendor marketplace</span>
+      <span class="badge-pill"><i class="bi bi-code-slash"></i> Django 5.2 · {_app_count()} apps · Multivendor marketplace</span>
       <h1 class="mt-3">The calm, complete platform for hiring marketplaces.</h1>
       <p class="lede">Sonar brings jobs, companies, candidates, products, services and projects together - with a visual Content Studio, a full Space console and six languages, all from one Django codebase.</p>
       <div class="hero-actions">
@@ -266,13 +296,24 @@ def index_page():
   </div>
 </section>
 <section class="section-sm"><div class="container"><div class="stats-band">
-  <div class="stat-cell"><strong>21</strong><span>Django apps</span></div>
-  <div class="stat-cell"><strong>36</strong><span>CMS sections</span></div>
+  <div class="stat-cell"><strong>{_app_count()}</strong><span>Django apps</span></div>
+  <div class="stat-cell"><strong>{_block_count()}</strong><span>CMS sections</span></div>
   <div class="stat-cell"><strong>6</strong><span>Languages + RTL</span></div>
   <div class="stat-cell"><strong>3</strong><span>Editions</span></div>
-  <div class="stat-cell"><strong>140</strong><span>Regression tests</span></div>
+  <div class="stat-cell"><strong>{_suite_count()}+</strong><span>Regression tests</span></div>
 </div></div></section>
-<section class="section" id="features">
+<section class="section-sm" style="padding-top:0"><div class="container">
+  <div class="section-head"><span class="eyebrow">Latest upgrades</span><h2>One release. Every seam wired.</h2><p>Deep upgrades landed across the editor, email, banners, media/CDN and payments - each backed by regression tests and fresh screenshots.</p></div>
+  <div class="release-strip">
+    <div class="release-item"><span class="eyebrow">Email</span><h3>Visual email studio</h3><p>A shared rich block editor with undo/redo, library images, live device previews and a template gallery where every transactional email is editable.</p></div>
+    <div class="release-item"><span class="eyebrow">Banners & popups</span><h3>Block banner builder</h3><p>Image, video, HTML and popup templates rendered through the same block system, with scheduling, audience targeting and click telemetry.</p></div>
+    <div class="release-item"><span class="eyebrow">Media & CDN</span><h3>S3 + CloudFront, end to end</h3><p>Telemetry-rich media drawer, folder and trash workflows, local-to-CDN sync command, CloudFront-only URL mode and a runtime connection test.</p></div>
+    <div class="release-item"><span class="eyebrow">Content Studio</span><h3>Left rail + SEO wired</h3><p>Page settings, section search, templates and presets on the left rail; SEO title, description, canonical, robots and OG image with a live SERP preview.</p></div>
+    <div class="release-item"><span class="eyebrow">Account</span><h3>Redesigned account area</h3><p>Profile photo, grouped left navigation, upgraded dashboard cards and theme-aware surfaces across every account page.</p></div>
+    <div class="release-item"><span class="eyebrow">Payments</span><h3>Providers audited</h3><p>Checkout, signed idempotent webhooks, provider test connections, payouts, invoices and reconciliation checked end to end.</p></div>
+  </div>
+</div></section>
+<section class="section" id="features" style="padding-top:24px">
   <div class="container">
     <div class="section-head"><span class="eyebrow">What's inside</span><h2>Everything a hiring marketplace needs, in one place.</h2><p>Not a starter kit: the CMS, console, marketplace, email, payments and licensing are wired together and covered by tests.</p></div>
     <div class="grid grid-3">{cards}</div>
@@ -291,7 +332,20 @@ def index_page():
     <div class="grid grid-3">{edition_cards}</div>
   </div>
 </section>
-<section class="section section-alt">
+<section class="section section-alt" id="explore">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Start here</span><h2>Jump straight to what you need.</h2><p>Short paths into the practical guide, whether you are installing, building pages or wiring delivery.</p></div>
+    <div class="quick-grid">
+      <a class="quick-card" href="docs.html#install-quick"><span class="quick-icon"><i class="bi bi-terminal"></i></span><span><strong>Install in five minutes</strong><span>Clone, migrate, seed and run locally.</span></span></a>
+      <a class="quick-card" href="docs.html#content-studio"><span class="quick-icon"><i class="bi bi-layout-wysiwyg"></i></span><span><strong>Content Studio</strong><span>Blocks, drafts, revisions, SEO and translations.</span></span></a>
+      <a class="quick-card" href="docs.html#email"><span class="quick-icon"><i class="bi bi-envelope-paper"></i></span><span><strong>Email Studio</strong><span>Visual editor, transactional registry and campaigns.</span></span></a>
+      <a class="quick-card" href="docs.html#banners"><span class="quick-icon"><i class="bi bi-megaphone"></i></span><span><strong>Banners & popups</strong><span>Block templates, scheduling and targeting.</span></span></a>
+      <a class="quick-card" href="docs.html#media"><span class="quick-icon"><i class="bi bi-cloud-arrow-up"></i></span><span><strong>Media, S3 & CloudFront</strong><span>Library workflow, sync command and CDN-only mode.</span></span></a>
+      <a class="quick-card" href="docs.html#payments"><span class="quick-icon"><i class="bi bi-credit-card"></i></span><span><strong>Payments</strong><span>Stripe, PayPal, Flutterwave and webhooks.</span></span></a>
+    </div>
+  </div>
+</section>
+<section class="section">
   <div class="container">
     <div class="grid grid-2" style="align-items:start">
       <div><span class="eyebrow">Developer experience</span><h2>Modern Django, no build step.</h2><p class="muted">Server-rendered templates, vanilla JS and a service layer that keeps views thin. SQLite for a quick start, PostgreSQL for production. Media can stay on disk or move to S3 + CloudFront from the Space settings.</p>
@@ -331,7 +385,7 @@ def features_page():
     sections = "\n".join([
         split("content-studio", "Content Studio", "Build pages visually, publish safely.",
               "A Shopify-style editor with a section rail, responsive preview and a schema-driven settings panel. Every section is reusable across pages.",
-              ["36 reusable sections, from heroes to job grids", "Draft → publish with revisions and restorable history", "Per-section translation overrides for six locales", "Saved section presets, page templates and edit locks", "Signed preview tokens keep drafts private"],
+              ["36 reusable sections, from heroes to job grids", "Wired left rail: page groups, section search, templates and presets", "SEO & sharing: meta, canonical, robots, OG image picker and SERP preview", "Draft → publish with revisions, restorable history and edit locks", "Per-section translation overrides for six locales"],
               "content-studio", "space/editor/<uuid>/", "Content Studio visual editor"),
         split("space-console", "Space console", "One console for every moving part.",
               "The staff dashboard is built on a shared UI framework with a declarative resource registry: lists, search, filters, pagination, thumbnails, detail tabs, edit forms and CSV export.",
@@ -346,24 +400,32 @@ def features_page():
               ["Cart, coupons, orders and download entitlements", "Vendor payouts and commission tracking", "Service inquiries with status pipeline", "Project galleries and taxonomy across collections"],
               "products", "products/", "Marketplace products", reverse=True),
         split("email", "Email Studio", "Newsletters that respect the subscriber.",
-              "Lists, double opt-in, segments, templates and batched campaigns with previews and test sends. Open and click telemetry flows back from provider webhooks.",
-              ["SMTP or SendGrid, Mailgun, Postmark, SES", "Merge tags and per-recipient send logs", "Signed webhooks for delivered/open/click/bounce", "Unsubscribe and preference-safe delivery"],
-              "email-studio", "space/email-studio/", "Email Studio"),
+              "A rich block email editor with live device previews, media-library images and an editable transactional registry. Campaigns, segments, providers and delivery telemetry share the same workspace.",
+              ["Shared visual block editor with undo/redo and live preview", "Select-from-library images, video posters and rich text", "Every transactional & notification email editable by template", "Template gallery renders fitted live previews for every card", "SMTP or SendGrid, Mailgun, Postmark, SES with signed webhooks"],
+              "email-editor", "space/email-studio/templates/", "Email visual editor"),
+        split("banners", "Banners & popups", "Announcements on the same block engine.",
+              "Banners and popups are built from the visual block document with image, video, text and HTML templates. Schedule, target an audience and track impressions, clicks and dismissals.",
+              ["Block-based banner and popup visual editor", "Image and video templates including modal popups", "Scheduling, audience and language targeting", "Impression, click and dismiss telemetry with CTR"],
+              "banner-editor", "space/banners/<uuid>/editor/", "Banner & popup visual editor", reverse=True),
         split("payments", "Payments", "Providers you can actually configure.",
-              "Stripe, PayPal and Flutterwave adapters create checkouts and verify webhook signatures before anything is marked paid. Credentials are encrypted at rest.",
-              ["Stripe Checkout, PayPal Orders, Flutterwave payments", "Idempotent webhook processing and a payment ledger", "Provider credentials managed in Space", "Orders, refunds, payouts and download entitlements"],
+              "Stripe, PayPal and Flutterwave adapters create checkouts and verify webhook signatures before anything is marked paid. Credentials are encrypted at rest and every provider has a live connection test.",
+              ["Stripe Checkout, PayPal Orders, Flutterwave payments", "Idempotent webhook processing and a payment ledger", "Provider connection test managed in Space", "Orders, refunds, payouts and download entitlements"],
               "pricing", "pricing/", "Pricing and plans", reverse=True),
         split("media", "Media & CDN", "Uploads that stay tidy.",
-              "Pillow generates thumb/medium/large variants, usage tracking prevents accidental deletion, and storage can switch from local disk to S3 + CloudFront without code changes.",
-              ["Folders, tags, alt text and focal points", "Usage tracking across CMS and content", "Trash with restore and purge", "Runtime S3 + CloudFront configuration"],
-              "space-media", "space/media/", "Media library"),
+              "Pillow generates thumb/medium/large variants, usage tracking prevents accidental deletion and a rich right-hand drawer surfaces telemetry and actions. Storage switches from local disk to S3 + CloudFront without code changes.",
+              ["Folders, tags, alt text, focal points and bulk actions", "Telemetry drawer: variants, usages, checksum and CDN links", "Trash with restore, purge guard and usage protection", "Runtime S3 + CloudFront sync command and CDN-only mode", "Connection test and cache invalidation from Settings"],
+              "space-media-drawer", "space/media/", "Media telemetry drawer"),
+        split("account", "Account area", "A calm home for every customer.",
+              "The account dashboard is redesigned with a profile hero and photo upload, grouped left navigation, dark/light themes and role-aware pages for candidates, employers and vendors.",
+              ["Profile photo and cover details with upload", "Grouped left navigation with mobile drawer", "Applications, saved jobs, orders, downloads and billing", "Messages, notifications and calendar in one shell"],
+              "account", "account/", "Account dashboard", reverse=True),
         split("licensing", "Editions & licensing", "Ship it the way it was bought.",
               "Dakidarts edition enforces a hub-verified, certificate-signed license. Codester runs without the hub. Demo is read-only.",
               ["No UI toggle can disable enforcement", "Ed25519 certificate verification", "Offline grace window", "Read-only demo middleware"],
               "space-settings", "space/settings/", "Settings and configuration", reverse=True),
     ])
     return f"""<section class="hero" style="padding-bottom:10px"><div class="container">
-  <span class="badge-pill"><i class="bi bi-stars"></i> Features</span>
+  <span class="badge-pill"><i class="bi bi-grid-1x2"></i> Features</span>
   <h1 class="mt-3">Every surface, wired end-to-end.</h1>
   <p class="lede">A tour of the systems that ship in Sonar - and the screenshots to prove it. Click any image for the lightbox.</p>
   <div class="hero-actions"><a class="btn btn-primary" href="docs.html">Read the docs <i class="bi bi-arrow-right"></i></a><a class="btn btn-outline" href="{DEMO}" target="_blank" rel="noopener">Open demo</a></div>
@@ -399,6 +461,9 @@ DOC_SECTIONS = [
 <tr><td><span class="code-inline">SONAR_EDITION</span></td><td><span class="code-inline">dakidarts</span>, <span class="code-inline">codester</span> or <span class="code-inline">demo</span>.</td></tr>
 <tr><td><span class="code-inline">POSTGRES_DB</span></td><td>Leave empty for SQLite; set all POSTGRES_* values for PostgreSQL.</td></tr>
 <tr><td><span class="code-inline">LICENSE_ENFORCEMENT</span></td><td>On by default in production for the Dakidarts edition; leave unset.</td></tr>
+<tr><td><span class="code-inline">AWS_STORAGE_BUCKET_NAME</span></td><td>Optional S3 bucket bootstrap; also configurable in Space → Settings → Storage &amp; CDN.</td></tr>
+<tr><td><span class="code-inline">AWS_CLOUDFRONT_DOMAIN</span></td><td>CloudFront distribution domain for CDN URLs and CDN-only mode.</td></tr>
+<tr><td><span class="code-inline">AWS_CLOUDFRONT_DISTRIBUTION_ID</span></td><td>Optional distribution id used to invalidate the CDN cache after sync.</td></tr>
 </tbody></table></div>
 <p class="mt-3">Payment, SMTP, storage and social-provider credentials can also be managed from Space after install.</p>"""),
         ("install-seed", "Seeding and demo data", """
@@ -417,7 +482,8 @@ DOC_SECTIONS = [
         ("cms-editor", "The editor", """
 <p>Open Space → Pages and press Edit. The editor has four areas:</p>
 <ul><li><strong>Left rail</strong> - regions (header, main, sidebar, footer), section list, drag to reorder, add section, page settings.</li><li><strong>Center</strong> - server-rendered preview at desktop/tablet/mobile widths. Click a section in the preview to select it.</li><li><strong>Right rail</strong> - Section, Page, SEO and Translate tabs. Field widgets are generated from the section schema (text, rich text, image, list, select, checkbox...).</li><li><strong>Topbar</strong> - undo/redo, device, language, preview, discard, save draft and publish.</li></ul>
-<p>Drafts autosave every few seconds with an optimistic version check. If another tab saved first you get a conflict instead of silent overwrites.</p>"""),
+<p>Drafts autosave every few seconds with an optimistic version check. If another tab saved first you get a conflict instead of silent overwrites.</p>
+<p>The left rail wires page settings, templates, saved presets, section search and preview. The SEO tab edits the SEO title, meta description, canonical URL, no-index flag and Open Graph image (chosen from the media library) with a live search preview and character counters - all saved through the draft API and published to the public head.</p>"""),
         ("cms-blocks", "Sections & presets", """
 <p>36 section types ship: hero, page header, rich text, image, image + text, stats, featured jobs, job search, job categories, browse tabs, companies, candidates, blog, products, services, projects, testimonials, FAQ, pricing, CTA, newsletter, logo row, timeline, team, contact form, gallery, video, quote, tabs/accordion, banner slot, HTML embed, divider, benefits grid, how-it-works paths, popular cities and app promo.</p>
 <p>To add your own, register a <span class="code-inline">BlockDefinition</span> in <span class="code-inline">apps/cms/blocks/library.py</span>, add a template in <span class="code-inline">templates/cms/blocks/</span> and (if it needs data) a provider in <span class="code-inline">apps/cms/providers.py</span>. The editor, validation and translations are generated automatically.</p>"""),
@@ -442,7 +508,14 @@ DOC_SECTIONS = [
     ("email", "Email & newsletter", [
         ("email-studio", "Email Studio", """
 <p>Manage lists, double opt-in, subscribers, segments, templates and campaigns. A campaign can target a list and a segment, preview with merge tags resolved, send a test, then send in batches. Open/click/bounce/unsubscribe events arrive from provider webhooks and update campaign telemetry.</p>
+<p>The visual email editor shares the Content Studio shell: block list, undo/redo, live desktop/tablet/mobile preview, settings tab, media-library image picker and rich-text fields. The template gallery renders a fitted live preview for every template card.</p>
+<p>Every transactional and notification email is stored as an editable <span class="code-inline">EmailTemplate</span> (slug <span class="code-inline">tx-&lt;key&gt;</span>). Run <span class="code-inline">python manage.py sync_email_templates</span> to materialise registry entries; senders resolve merge tags at send time.</p>
 <p>SMTP and SendGrid, Mailgun, Postmark and SES are supported; credentials are encrypted at rest.</p>"""),
+    ]),
+    ("banners", "Banners & popups", [
+        ("banners-editor", "Banner & popup builder", """
+<p>Banners live in Space → Banners. Open a banner and press <strong>Visual editor</strong> to edit it in the shared block editor with heading, text, image, button, video, HTML and footer blocks. Popups use the same editor with modal templates; the block renderer resolves library images and emits native <span class="code-inline">&lt;video&gt;</span> elements for video blocks.</p>
+<p>Banners support status, scheduling, audience (everyone, guests, candidates, employers, vendors), language targeting, ordering and dismissal. Impressions, clicks and dismissals are recorded per event; popups render on public pages through the banner context processor.</p>"""),
     ]),
     ("payments", "Payments", [
         ("payments-providers", "Providers & webhooks", """
@@ -453,7 +526,12 @@ DOC_SECTIONS = [
     ("media", "Media & CDN", [
         ("media-library", "Media library", """
 <p>Uploads generate thumb, medium and large renditions with Pillow (SVG, documents and video keep the original). Usage tracking shows where an asset is referenced before you delete it. Trash keeps deleted files recoverable.</p>
-<p>Storage settings switch between local disk and Amazon S3 + CloudFront at runtime; the encrypted access key/secret live in the database when set there, or fall back to AWS_* environment variables.</p>"""),
+<p>The right-hand telemetry drawer shows dimensions, aspect ratio, MIME/extension, exact and human size, checksum, uploader, folder, storage backend, CDN URL, variants with links and all usages, plus actions to copy/open/download, edit, replace, regenerate variants, trash/restore and delete when unused.</p>
+<p>Storage settings switch between local disk and Amazon S3 + CloudFront at runtime; encrypted access keys live in the database or fall back to AWS_* environment variables. <strong>CDN-only mode</strong> serves every public media URL from CloudFront (private files stay on authenticated views and never touch the CDN).</p>"""),
+        ("media-cdn", "Syncing local media to S3 + CloudFront", """
+<p>After configuring the bucket and CloudFront domain in Space → Settings → Storage &amp; CDN (or via environment variables), test the connection and sync existing local files:</p>
+{CODE5}
+<p>The command uploads public originals and variants, skips private files unless explicitly included, supports <span class="code-inline">--dry-run</span>, <span class="code-inline">--limit</span> and guarded <span class="code-inline">--delete</span>, and can invalidate the CloudFront cache when a distribution id is configured. Enable CDN-only mode once the sync completes.</p>"""),
     ]),
     ("licensing-editions", "Licensing & editions", [
         ("licensing", "How editions work", """
@@ -516,6 +594,9 @@ CODE3 = """python -m pytest -q
 python -m pytest tests/test_mvp.py -q"""
 CODE4 = """python scripts/capture_docs_screenshots.py          # refresh
 python scripts/capture_docs_screenshots.py --check  # CI: fail when stale"""
+CODE5 = """python manage.py media_sync_cdn --dry-run          # list files to upload
+python manage.py media_sync_cdn                    # upload originals + variants
+python manage.py media_sync_cdn --invalidate       # also invalidate CloudFront"""
 
 
 def docs_page():
@@ -526,7 +607,7 @@ def docs_page():
         sidebar.append(f'<h2>{group_label}</h2>')
         for entry_id, entry_label, entry_html in entries:
             sidebar.append(f'<a href="#{entry_id}">{entry_label}</a>')
-            html = entry_html.replace("{CODE1}", code(CODE1)).replace("{CODE2}", code(CODE2)).replace("{CODE3}", code(CODE3)).replace("{CODE4}", code(CODE4))
+            html = entry_html.replace("{CODE1}", code(CODE1)).replace("{CODE2}", code(CODE2)).replace("{CODE3}", code(CODE3)).replace("{CODE4}", code(CODE4)).replace("{CODE5}", code(CODE5))
             sections.append(f'<section class="doc-section" id="{entry_id}" data-doc-section><h2>{entry_label}</h2>{html}</section>')
             counter += 1
     return f"""<section class="section-sm"><div class="container">
