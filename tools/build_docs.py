@@ -93,7 +93,7 @@ def captured_at():
 
 def _suite_count():
     # Collected test count for the webapp suite at the time of this docs build.
-    return 375
+    return 377
 
 
 def _app_count():
